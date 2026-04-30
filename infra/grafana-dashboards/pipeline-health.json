@@ -1,0 +1,10 @@
+{
+  "title": "KEO pipeline health",
+  "uid": "keo-pipeline-health",
+  "panels": [
+    { "type": "stat", "title": "Prefect flow success rate" },
+    { "type": "graph", "title": "Ingestion records / source / month" }
+  ],
+  "schemaVersion": 39,
+  "version": 1
+}

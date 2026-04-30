@@ -1,0 +1,14 @@
+release_date,benchmark_name,domain_id,score
+2021-07-01,HumanEval,swe,0.30
+2023-03-01,HumanEval,swe,0.67
+2024-06-01,SWE-bench,swe,0.43
+2025-08-01,SWE-bench,swe,0.62
+2022-09-01,MATH,math,0.22
+2023-12-01,MATH,math,0.54
+2024-11-01,AIME 2024,math,0.83
+2023-03-01,MedQA,med,0.71
+2024-06-01,MedQA,med,0.84
+2023-09-01,LegalBench,law,0.62
+2024-06-01,LegalBench,law,0.74
+2023-09-01,GPQA,acad,0.32
+2024-09-01,GPQA,acad,0.59

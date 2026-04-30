@@ -1,0 +1,21 @@
+{
+  "name": "knowledge-elasticity-observatory",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Workspace root for the KEO frontend.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "pnpm --filter frontend dev",
+    "build": "pnpm --filter frontend build",
+    "test": "pnpm --filter frontend test",
+    "lint": "pnpm --filter frontend lint",
+    "typecheck": "pnpm --filter frontend typecheck",
+    "format": "pnpm --filter frontend format"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "packageManager": "pnpm@9.4.0",
+  "workspaces": ["frontend"]
+}

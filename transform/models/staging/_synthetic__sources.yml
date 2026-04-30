@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: synthetic_panel
+    description: |
+      Synthetic-but-realistic monthly panel produced by
+      `scripts/generate_synthetic_data.py`. The full transformation chain
+      below is identical to what would consume real ingested data; only
+      the inputs differ. Marked `data_provenance: synthetic`.
+    schema: keo
+    tables:
+      - name: mart_monthly_panel
+        identifier: mart_monthly_panel
+        description: Monthly (domain, month) records.
+        loaded_at_field: NULL
+      - name: dim_ai_rollouts
+        identifier: dim_ai_rollouts
+        description: Known AI rollout dates.
+      - name: dim_domain
+        identifier: dim_domain
+        description: Eight pre-registered domains.

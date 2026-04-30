@@ -1,0 +1,53 @@
+/* Design tokens — see DESIGN_SYSTEM.md §Color, §Typography, §Spacing. */
+
+:root {
+  /* Six-token palette. Don't add a seventh. */
+  --ink: #1A2B4A;
+  --paper: #F5F2ED;
+  --surface: #FFFFFF;
+  --rule: #D8D4CC;
+  --mute: #6B6560;
+  --accent: #9E2A2B;
+
+  /* Computed semantic colors. */
+  --paper-deep: #F0EBE2;
+  --ink-90: #2D3D5C;
+  --ink-70: #4F5E78;
+  --ink-50: #707D94;
+  --accent-50: #C7898A;
+
+  /* Spacing scale (8px base; 4px allowed for typographic micro-adjustments). */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
+  --space-8: 96px;
+  --space-9: 144px;
+
+  /* Layout. */
+  --max-prose: 720px;
+  --max-viz: 1040px;
+  --max-wide: 1280px;
+
+  /* Categorical chart palette (Okabe-Ito). */
+  --series-swe:   #000000;
+  --series-math:  #E69F00;
+  --series-stats: #56B4E9;
+  --series-med:   #009E73;
+  --series-law:   #F0E442;
+  --series-acad:  #0072B2;
+  --series-enc:   #D55E00;
+  --series-cs:    #CC79A7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0ms !important;
+    transition-duration: 0ms !important;
+  }
+}

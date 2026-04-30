@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<posts>
+  <row Id="1" PostTypeId="1" CreationDate="2018-01-15T12:00:00Z" Score="3" Tags="&lt;python&gt;" AnswerCount="2" OwnerUserId="100" />
+  <row Id="2" PostTypeId="2" CreationDate="2018-01-16T08:30:00Z" Score="5" OwnerUserId="200" ParentId="1" />
+  <row Id="3" PostTypeId="1" CreationDate="2018-02-02T11:45:00Z" Score="0" Tags="&lt;sql&gt;&lt;dbt&gt;" AnswerCount="0" OwnerUserId="300" />
+  <row Id="4" PostTypeId="1" CreationDate="2017-12-31T23:00:00Z" Score="1" Tags="&lt;regex&gt;" AnswerCount="1" OwnerUserId="400" />
+  <row Id="5" PostTypeId="2" CreationDate="2018-01-30T09:15:00Z" Score="2" OwnerUserId="500" ParentId="3" />
+</posts>

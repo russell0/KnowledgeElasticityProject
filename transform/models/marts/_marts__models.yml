@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: dim_domain
+    description: Eight pre-registered domains.
+    columns:
+      - name: domain_id
+        tests: [not_null, unique]
+      - name: name
+        tests: [not_null]
+      - name: sort_order
+        tests: [not_null, unique]
+
+  - name: dim_ai_rollouts
+    description: AI-rollout dates surfaced on the dashboard.
+    columns:
+      - name: rollout_date
+        tests: [not_null]
+      - name: rollout_name
+        tests: [not_null, unique]
+
+  - name: fct_monthly_panel
+    description: |
+      The published monthly panel — one row per (domain, month) — that drives
+      the dashboard and the estimation pipeline. Columns are stable; renaming
+      one is a breaking change. See `docs/data_sources/` for provenance per
+      source.
+    columns:
+      - name: domain_id
+        tests: [not_null]
+      - name: month
+        tests: [not_null]
+      - name: effort_primary
+        tests: [not_null]
+      - name: effort_indexed
+        tests: [not_null]
+      - name: capability_index
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 1
+              inclusive: true
+      - name: is_post_ai
+        tests: [not_null]

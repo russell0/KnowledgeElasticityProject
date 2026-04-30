@@ -1,0 +1,9 @@
+domain_id,name,description,primary_effort_proxy,capability_anchor,sort_order,target_epsilon
+swe,Software Engineering,Software-engineering effort and AI tools.,Stack Overflow Q&A volume,"HumanEval, SWE-bench",1,0.83
+math,Mathematics,Mathematics research and learning.,Math.SE posts; arXiv math,"MATH, AIME",2,1.21
+stats,Statistics & Data Science,Statistics and data-science effort.,CrossValidated posts,"DSEval, MMLU stats",3,0.94
+med,Medicine,Clinical and biomedical knowledge production.,PubMed publication rate,"MedQA, MultiMedQA",4,0.62
+law,Law,Legal opinion production and citation patterns.,CourtListener opinions,"LegalBench, Bar Exam",5,0.71
+acad,Academic Research,Cross-discipline academic publishing and citation effort.,OpenAlex publications,"HELM, GPQA",6,1.42
+enc,Encyclopedic Knowledge,General-purpose encyclopedic editing.,Wikipedia editor counts,"MMLU, TriviaQA",7,1.85
+cs,Customer Support,Customer-support knowledge in product communities.,Reddit subreddit activity,Custom CX benchmarks,8,1.13

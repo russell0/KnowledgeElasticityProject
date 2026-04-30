@@ -1,0 +1,115 @@
+[project]
+name = "keo"
+version = "0.1.0"
+description = "Knowledge Elasticity Observatory"
+authors = [{ name = "Russell Hanson", email = "russell@knowledge-elasticity.org" }]
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+
+dependencies = [
+  # Core
+  "pydantic>=2.7,<3",
+  "pydantic-settings>=2.4,<3",
+  "structlog>=24.1",
+  "tenacity>=8.5",
+  "click>=8.1",
+  # Data
+  "numpy>=1.26,<3",
+  "pandas>=2.2",
+  "polars>=1.0",
+  "pyarrow>=16.0",
+  "duckdb>=1.0",
+  "sqlalchemy>=2.0",
+  "asyncpg>=0.29",
+  "psycopg[binary]>=3.2",
+  # Stats / econometrics
+  "scipy>=1.13",
+  "statsmodels>=0.14",
+  "linearmodels>=6.0",
+  # Pipeline
+  "prefect>=3.0",
+  "dbt-core>=1.8",
+  "dbt-duckdb>=1.8",
+  # Reproducibility
+  "mlflow>=2.14",
+  # API
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "slowapi>=0.1.9",
+  "prometheus-fastapi-instrumentator>=7.0",
+  # Storage / cloud
+  "boto3>=1.34",
+  "s3fs>=2024.6",
+  # HTTP
+  "httpx>=0.27",
+  "requests>=2.32",
+  # Parsing
+  "lxml>=5.2",
+  "py7zr>=0.21",
+  "PyYAML>=6.0",
+  # Other
+  "rich>=13.7",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2",
+  "pytest-cov>=5.0",
+  "pytest-asyncio>=0.23",
+  "pytest-mock>=3.14",
+  "pytest-postgresql>=6.0",
+  "hypothesis>=6.108",
+  "vcrpy>=6.0",
+  "ruff>=0.5.0",
+  "mypy>=1.10",
+  "types-PyYAML",
+  "types-requests",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["analytics", "api", "ingestion"]
+
+[tool.uv.workspace]
+members = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4", "SIM", "PL", "RUF"]
+ignore = ["PLR0913", "PLR2004", "E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["PLR2004", "S101"]
+"scripts/**/*.py" = ["T20"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
+disallow_untyped_decorators = false
+plugins = []
+
+[tool.pytest.ini_options]
+testpaths = ["analytics/tests", "api/tests", "ingestion/tests"]
+asyncio_mode = "auto"
+addopts = "-ra --strict-markers"
+markers = [
+  "slow: marks tests as slow",
+  "integration: marks tests as integration tests",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["analytics", "api", "ingestion"]
+omit = ["*/tests/*", "*/__main__.py"]
+
+[tool.coverage.report]
+precision = 1
+show_missing = true
+exclude_lines = ["pragma: no cover", "if TYPE_CHECKING:", "raise NotImplementedError"]

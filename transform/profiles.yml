@@ -1,0 +1,13 @@
+keo:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('KEO_DUCKDB_PATH', '../data/keo.duckdb') }}"
+      schema: main
+      threads: 4
+    test:
+      type: duckdb
+      path: ":memory:"
+      schema: main
+      threads: 1

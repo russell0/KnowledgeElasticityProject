@@ -1,0 +1,69 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg
+build/
+dist/
+.venv/
+venv/
+.python-version
+
+# Node
+node_modules/
+.next/
+out/
+.pnpm-store/
+.pnpm-debug.log
+
+# Data and artifacts
+data/synthetic/
+data/keo.duckdb
+data/mlruns/
+data/raw/
+data/derived/
+data/logs/
+*.parquet
+*.duckdb
+*.sqlite
+*.sqlite3
+
+# DVC
+.dvc/cache
+.dvc/tmp
+.dvc/plots
+
+# Terraform
+**/.terraform/
+**/.terraform.lock.hcl
+**/terraform.tfstate
+**/terraform.tfstate.backup
+**/*.tfvars
+!infra/environments/*/terraform.tfvars.example
+
+# Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+!.vscode/settings.json.example
+
+# Logs
+*.log
+
+# MLflow
+mlruns/
+mlartifacts/

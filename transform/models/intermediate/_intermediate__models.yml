@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: int_effort_indexed
+    description: |
+      Effort proxy indexed to the pre-AI baseline mean per domain. 100 = the
+      pre-AI baseline period mean (Jan 2018 — Oct 2022). Equivalent to the
+      `effort_indexed` column in the source, but recomputed here so the
+      transformation lives in dbt.
+    columns:
+      - name: domain_id
+        tests: [not_null]
+      - name: month
+        tests: [not_null]
+      - name: effort_indexed
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 1000
+              inclusive: true
+
+  - name: int_capability_components
+    description: Three capability components per (domain, month).
+    columns:
+      - name: capability_benchmark
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 1
+      - name: capability_adoption
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 1
+      - name: capability_expert
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 1
+
+  - name: int_capability_index
+    description: Composite κ from the three components, clipped to [0, 1].

@@ -1,0 +1,10 @@
+{
+  "title": "KEO cost tracking",
+  "uid": "keo-cost",
+  "panels": [
+    { "type": "stat", "title": "Daily AWS spend" },
+    { "type": "graph", "title": "Spend by service" }
+  ],
+  "schemaVersion": 39,
+  "version": 1
+}

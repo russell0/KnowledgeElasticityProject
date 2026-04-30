@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_panel__monthly
+    description: |
+      Staging layer for the monthly panel. 1:1 with the source table; type
+      casts and column renames only.
+    columns:
+      - name: domain_id
+        description: Pre-registered domain ID. Stable across the codebase.
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["swe", "math", "stats", "med", "law", "acad", "enc", "cs"]
+      - name: month
+        description: First day of the month (UTC).
+        tests:
+          - not_null
+      - name: effort_primary
+        description: Primary effort proxy (per pre-registration §3).
+        tests:
+          - not_null
+      - name: capability_index
+        description: AI capability index κ ∈ [0, 1].
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 1
+              inclusive: true
+
+  - name: stg_panel__rollouts
+    description: AI-rollout dates used as DiD events.
+    columns:
+      - name: rollout_date
+        tests: [not_null]
+      - name: rollout_name
+        tests: [not_null, unique]

@@ -1,0 +1,11 @@
+{
+  "title": "KEO data quality",
+  "uid": "keo-data-quality",
+  "panels": [
+    { "type": "stat", "title": "dbt test pass rate" },
+    { "type": "stat", "title": "Source freshness (hours)" },
+    { "type": "graph", "title": "Row counts by mart" }
+  ],
+  "schemaVersion": 39,
+  "version": 1
+}

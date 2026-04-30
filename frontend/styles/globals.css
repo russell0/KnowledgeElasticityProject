@@ -1,0 +1,90 @@
+@import "./tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-plex-sans), system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--paper);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-plex-serif), Georgia, serif;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  code,
+  pre,
+  .mono,
+  .tnum {
+    font-family: var(--font-plex-mono), ui-monospace, monospace;
+    font-feature-settings: "tnum";
+  }
+
+  a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  a:hover {
+    color: var(--accent);
+  }
+
+  ::selection {
+    background: var(--paper-deep);
+  }
+
+  /* Focus ring — never removed. */
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.10em;
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--mute);
+  }
+  .rule {
+    border-color: var(--rule);
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+  }
+  .threshold-line {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-dasharray: 6 3;
+    fill: none;
+  }
+  .baseline-band {
+    fill: var(--paper-deep);
+    fill-opacity: 0.7;
+  }
+}
